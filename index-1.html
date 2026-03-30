@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Imparare l'italiano A1-A2</title>
+  <meta name="description" content="Corso di italiano A1-A2: grammatica, ascolto, lettura, scrittura e verifiche." />
+  <style>
+    :root{
+      --bg:#f6fbff;
+      --card:#ffffff;
+      --text:#0f172a;
+      --muted:#64748b;
+      --line:#e2e8f0;
+      --blue:#2563eb;
+      --blue-2:#dbeafe;
+      --green:#10b981;
+      --green-2:#d1fae5;
+      --violet:#7c3aed;
+      --violet-2:#ede9fe;
+      --amber:#f59e0b;
+      --amber-2:#fef3c7;
+      --rose:#e11d48;
+      --rose-2:#ffe4e6;
+      --red:#dc2626;
+      --red-2:#fee2e2;
+      --shadow:0 10px 30px rgba(15,23,42,.08);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}
+    a{text-decoration:none;color:inherit}
+    button,input,textarea{font:inherit}
+    .hidden{display:none !important}
+    .app{min-height:100vh;display:flex;flex-direction:column}
+    header{
+      position:sticky;top:0;z-index:100;
+      backdrop-filter:blur(10px);
+      background:rgba(255,255,255,.92);
+      border-bottom:1px solid var(--line)
+    }
+    .wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+    .nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800}
+    .flag{width:40px;height:40px;border-radius:14px;background:linear-gradient(135deg,var(--blue),var(--green));display:grid;place-items:center;color:#fff;font-size:20px}
+    .nav-links{display:flex;gap:8px;flex-wrap:wrap}
+    .nav-links button,.mobile-menu button{
+      border:none;background:transparent;padding:10px 12px;border-radius:12px;color:var(--muted);cursor:pointer;font-weight:600
+    }
+    .nav-links button.active,.mobile-menu button.active{background:var(--blue-2);color:var(--blue)}
+    .menu-toggle{display:none;border:none;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer}
+    .mobile-menu{display:none;padding:0 0 14px}
+
+    .hero{
+      position:relative;overflow:hidden;
+      background:linear-gradient(180deg, rgba(15,23,42,.72), rgba(15,23,42,.4)), url('https://mgx-backend-cdn.metadl.com/generate/images/1071719/2026-03-29/4076d30b-93c8-49fb-a3b9-346a301c6ddd.png') center/cover;
+      color:#fff
+    }
+    .hero-inner{padding:72px 16px 88px;text-align:center}
+    .badge{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.14);padding:8px 14px;border-radius:999px;font-size:14px;font-weight:700}
+    h1{font-size:clamp(34px,6vw,58px);margin:18px 0 8px;line-height:1.05}
+    .sub{max-width:760px;margin:0 auto;color:rgba(255,255,255,.88);font-size:18px;line-height:1.65}
+    .entry-box{max-width:460px;margin:28px auto 0;background:rgba(255,255,255,.96);padding:20px;border-radius:22px;box-shadow:var(--shadow);color:var(--text);text-align:left}
+    .entry-box label{display:block;font-size:14px;font-weight:700;margin-bottom:8px}
+    .entry-box input{width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:14px;outline:none;margin-bottom:14px}
+    .entry-box input:focus,.textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+    .level-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+    .pill-btn,.primary-btn,.secondary-btn,.ghost-btn,.danger-btn{border:none;cursor:pointer;border-radius:14px;font-weight:700;transition:.18s}
+    .pill-btn{padding:12px 14px;border:2px solid var(--line);background:#fff;color:var(--muted)}
+    .pill-btn.active.a1{border-color:var(--blue);background:var(--blue-2);color:var(--blue)}
+    .pill-btn.active.a2{border-color:var(--green);background:var(--green-2);color:#047857}
+    .primary-btn{background:linear-gradient(90deg,var(--blue),var(--green));color:#fff;padding:14px 16px;width:100%}
+    .primary-btn:disabled,.secondary-btn:disabled,.danger-btn:disabled{opacity:.45;cursor:not-allowed}
+    .secondary-btn{background:var(--blue);color:#fff;padding:12px 16px}
+    .ghost-btn{background:#fff;border:1px solid var(--line);color:var(--text);padding:12px 16px}
+    .danger-btn{background:var(--rose);color:#fff;padding:12px 16px}
+
+    .section{padding:34px 0}
+    .section-title{font-size:30px;margin:0 0 8px}
+    .section-text{color:var(--muted);max-width:760px;line-height:1.7}
+    .grid{display:grid;gap:18px}
+    .grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .card-pad{padding:20px}
+    .card-click{cursor:pointer;transition:.18s}
+    .card-click:hover{transform:translateY(-3px)}
+    .icon-box{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:22px;margin-bottom:14px}
+    .icon-blue{background:var(--blue-2);color:var(--blue)}
+    .icon-green{background:var(--green-2);color:#047857}
+    .icon-violet{background:var(--violet-2);color:var(--violet)}
+    .icon-amber{background:var(--amber-2);color:#b45309}
+    .icon-rose{background:var(--rose-2);color:var(--rose)}
+    .tag{display:inline-block;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:800}
+    .tag.a1{background:var(--blue-2);color:var(--blue)}
+    .tag.a2{background:var(--green-2);color:#047857}
+    .muted{color:var(--muted)}
+    .topics{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+    .topic{font-size:12px;background:#f8fafc;border-radius:999px;padding:6px 10px;color:#475569}
+    .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:18px 0 0}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap}
+    .tab{border:none;padding:11px 16px;border-radius:14px;font-weight:800;background:#fff;border:1px solid var(--line);cursor:pointer;color:var(--muted)}
+    .tab.active.a1{background:var(--blue);border-color:var(--blue);color:#fff}
+    .tab.active.a2{background:var(--green);border-color:var(--green);color:#fff}
+    .back-link{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-weight:700;cursor:pointer;margin-bottom:18px}
+
+    .lesson-layout{display:grid;gap:18px}
+    .box-title{font-size:20px;margin:0 0 14px}
+    .paragraphs p{margin:0 0 12px;line-height:1.8;color:#334155}
+    .example{display:grid;gap:6px;background:#f8fafc;border-radius:14px;padding:14px;margin-bottom:10px}
+    .example em{color:var(--muted)}
+    .question{background:#f8fafc;border-radius:16px;padding:16px;margin-bottom:14px}
+    .question p{margin:0 0 12px;font-weight:700}
+    .options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .opt{border:2px solid var(--line);background:#fff;color:#334155;padding:12px 14px;border-radius:14px;text-align:left;cursor:pointer;font-weight:600}
+    .opt.selected-blue{border-color:var(--blue);background:var(--blue-2);color:var(--blue)}
+    .opt.selected-green{border-color:var(--green);background:var(--green-2);color:#047857}
+    .opt.selected-violet{border-color:var(--violet);background:var(--violet-2);color:var(--violet)}
+    .opt.selected-rose{border-color:var(--rose);background:var(--rose-2);color:var(--rose)}
+    .opt.correct{border-color:var(--green);background:var(--green-2);color:#047857}
+    .opt.wrong{border-color:var(--red);background:var(--red-2);color:var(--red)}
+    .result-banner{padding:18px;border-radius:18px;text-align:center;font-weight:800;margin-top:14px}
+    .result-good{background:var(--green-2);color:#065f46;border:1px solid #a7f3d0}
+    .result-mid{background:var(--amber-2);color:#92400e;border:1px solid #fde68a}
+    .result-bad{background:var(--red-2);color:#991b1b;border:1px solid #fecaca}
+    .player{display:flex;gap:16px;align-items:center;background:var(--violet-2);padding:16px;border-radius:18px}
+    .play-btn{width:58px;height:58px;border:none;border-radius:999px;background:var(--violet);color:#fff;cursor:pointer;font-size:18px;font-weight:800}
+    .progress{flex:1;height:10px;background:#ddd6fe;border-radius:999px;overflow:hidden}
+    .bar{height:100%;background:var(--violet);width:0}
+    .bar.playing{animation:loading 4s linear infinite}
+    @keyframes loading{0%{width:0}100%{width:100%}}
+    .transcript{margin-top:12px;background:#f8fafc;border:1px solid var(--line);padding:16px;border-radius:16px;line-height:1.8;color:#334155}
+
+    .info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .mini-list{margin:0;padding-left:18px;color:#334155;line-height:1.8}
+    .vocab{display:grid;gap:8px}
+    .vocab-row{display:flex;gap:8px;align-items:center;font-size:14px}
+    .textarea{width:100%;min-height:220px;padding:16px;border-radius:18px;border:1px solid var(--line);resize:vertical;outline:none;line-height:1.7}
+    .word-count{font-size:14px;font-weight:700}
+    .word-count.ok{color:#047857}
+    .word-count.bad{color:var(--muted)}
+
+    .timer-card{position:sticky;top:82px;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);z-index:40;padding:14px 16px;border-radius:18px;border:1px solid var(--line);box-shadow:var(--shadow);display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:18px}
+    .timer{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:900;padding:8px 12px;border-radius:12px;background:#f8fafc}
+    .timer.low{background:var(--red-2);color:var(--red)}
+    .cat-row{display:grid;grid-template-columns:160px 1fr 70px;gap:12px;align-items:center;margin-bottom:10px}
+    .cat-bar{height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden}
+    .cat-fill{height:100%}
+    footer{margin-top:auto;border-top:1px solid var(--line);background:#fff}
+    footer .wrap{padding:18px 16px;color:var(--muted);font-size:14px;text-align:center}
+    .status{font-size:14px;color:var(--muted)}
+    .space-top{margin-top:18px}
+
+    @media (max-width: 900px){
+      .grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+    @media (max-width: 720px){
+      .nav-links{display:none}
+      .menu-toggle{display:block}
+      .mobile-menu.open{display:block}
+      .grid-3,.grid-2,.info-grid,.options{grid-template-columns:1fr}
+      .hero-inner{padding:54px 16px 68px}
+      .timer-card{top:74px;flex-direction:column;align-items:flex-start}
+      .cat-row{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="wrap">
+        <div class="nav">
+          <div class="brand" onclick="showView('home')">
+            <div class="flag">🇮🇹</div>
+            <div>Imparare l'italiano</div>
+          </div>
+          <nav class="nav-links" id="desktopNav"></nav>
+          <button class="menu-toggle" id="menuToggle">☰</button>
+        </div>
+        <div class="mobile-menu" id="mobileMenu"></div>
+      </div>
+    </header>
+
+    <main id="appView"></main>
+
+    <footer>
+      <div class="wrap">© 2026 · Corso di italiano A1-A2 · File unico per GitHub Pages</div>
+    </footer>
+  </div>
+
+  <script>
+    const appState = {
+      view: 'home',
+      level: localStorage.getItem('level') || 'A1',
+      studentName: localStorage.getItem('studentName') || '',
+      selectedGrammar: null,
+      selectedListening: null,
+      selectedReading: null,
+      selectedWriting: null,
+      selectedTest: null,
+      grammarAnswers: {},
+      listeningAnswers: {},
+      readingAnswers: {},
+      writingText: '',
+      testAnswers: {},
+      grammarSubmitted: false,
+      listeningSubmitted: false,
+      readingSubmitted: false,
+      writingSubmitted: false,
+      testSubmitted: false,
+      showTranscript: false,
+      isPlaying: false,
+      testStarted: false,
+      timeLeft: 0,
+      timerId: null
+    };
+
+    const navItems = [
+      { key: 'home', label: 'Home' },
+      { key: 'grammar', label: 'Grammatica' },
+      { key: 'listening', label: 'Ascolto' },
+      { key: 'reading', label: 'Lettura' },
+      { key: 'writing', label: 'Scrittura' },
+      { key: 'tests', label: 'Verifiche' },
+    ];
+
+    const grammarLessons = [
+      { id:'articoli', title:'Gli articoli', subtitle:'Articoli determinativi e indeterminativi', level:'A1', difficulty:1, topics:['il, lo, la, i, gli, le','un, uno, una, un\''], explanation:["In italiano ci sono due tipi di articoli: determinativi e indeterminativi.","Gli articoli determinativi si usano quando parliamo di qualcosa di specifico: il, lo, la, l', i, gli, le.","Gli articoli indeterminativi si usano quando parliamo di qualcosa di generico: un, uno, una, un'.","L'articolo deve concordare con il nome in genere e numero."], examples:[['Il libro è sul tavolo.','The book is on the table.'],['La ragazza parla italiano.','The girl speaks Italian.'],['Ho un gatto.','I have a cat.'],['Voglio una pizza.','I want a pizza.'],['Lo studente studia.','The student studies.'],['L\'amica di Maria.','Maria\'s friend.']], exercises:[['___ libro è interessante.',['Il','La','Lo','Un'],0],['Ho ___ amica italiana.',['una','un','un\'','uno'],2],['___ studenti sono bravi.',['I','Gli','Le','Lo'],1],['Voglio ___ caffè.',['il','la','un','una'],2],['___ casa è grande.',['Il','La','Lo','Le'],1],['___ zaino è pesante.',['Il','La','Lo','Le'],2]] },
+      { id:'essere-avere', title:'Essere e Avere', subtitle:'I verbi fondamentali dell\'italiano', level:'A1', difficulty:1, topics:['Coniugazione al presente','Usi principali'], explanation:["Essere e avere sono i due verbi più importanti della lingua italiana.","ESSERE: io sono, tu sei, lui/lei è, noi siamo, voi siete, loro sono.","AVERE: io ho, tu hai, lui/lei ha, noi abbiamo, voi avete, loro hanno.","Essere si usa per identità, nazionalità, professione e descrizioni.","Avere si usa per possesso, età e sensazioni fisiche."], examples:[['Io sono italiano.','I am Italian.'],['Tu sei studente.','You are a student.'],['Lei è di Roma.','She is from Rome.'],['Io ho 25 anni.','I am 25 years old.'],['Noi abbiamo fame.','We are hungry.'],['Loro hanno un cane.','They have a dog.']], exercises:[['Io ___ italiano.',['sono','ho','sei','hai'],0],['Tu ___ 20 anni.',['sei','hai','sono','ho'],1],['Maria ___ di Milano.',['ha','è','hanno','sono'],1],['Noi ___ fame.',['siamo','abbiamo','sono','hanno'],1],['Voi ___ studenti.',['avete','siete','sono','hanno'],1],['Loro ___ una casa grande.',['sono','hanno','è','ha'],1]] },
+      { id:'presente', title:'Il presente indicativo', subtitle:'Verbi regolari: -are, -ere, -ire', level:'A1', difficulty:2, topics:['Parlare, scrivere, dormire','Forme regolari'], explanation:["I verbi italiani si dividono in tre coniugazioni: -ARE, -ERE, -IRE.","Prima coniugazione: parl-o, parl-i, parl-a, parl-iamo, parl-ate, parl-ano.","Seconda coniugazione: scriv-o, scriv-i, scriv-e, scriv-iamo, scriv-ete, scriv-ono.","Terza coniugazione: dorm-o, dorm-i, dorm-e, dorm-iamo, dorm-ite, dorm-ono.","Alcuni verbi in -IRE aggiungono -isc-."], examples:[['Io parlo italiano.','I speak Italian.'],['Tu scrivi una lettera.','You write a letter.'],['Lei dorme molto.','She sleeps a lot.'],['Noi mangiamo la pizza.','We eat pizza.'],['Voi leggete il giornale.','You read the newspaper.'],['Loro capiscono tutto.','They understand everything.']], exercises:[['Io (parlare) ___ italiano.',['parlo','parli','parla','parlano'],0],['Tu (scrivere) ___ bene.',['scrivo','scrivi','scrive','scrivono'],1],['Maria (dormire) ___ molto.',['dormo','dormi','dorme','dormono'],2],['Noi (mangiare) ___ la pasta.',['mangio','mangi','mangia','mangiamo'],3],['Voi (leggere) ___ il libro.',['leggo','leggi','leggete','leggono'],2],['Loro (finire) ___ il lavoro.',['finisco','finisci','finisce','finiscono'],3]] },
+      { id:'preposizioni', title:'Le preposizioni', subtitle:'Preposizioni semplici e articolate', level:'A1', difficulty:2, topics:['di, a, da, in, con, su, per, tra, fra','Preposizioni articolate'], explanation:["Le preposizioni semplici sono: di, a, da, in, con, su, per, tra/fra.","DI: possesso, origine, materia.","A: direzione, luogo, tempo.","DA: provenienza, moto da luogo.","IN: stato in luogo, mezzo.","Le preposizioni articolate si formano unendo preposizione + articolo."], examples:[['Vado a scuola.','I go to school.'],['Vengo da Roma.','I come from Rome.'],['Il libro è sul tavolo.','The book is on the table.'],['Vivo in Italia.','I live in Italy.'],['Parto per Firenze.','I leave for Florence.'],['Studio con Maria.','I study with Maria.']], exercises:[['Vado ___ scuola.',['a','di','da','in'],0],['Vengo ___ Milano.',['a','di','da','in'],2],['Il libro è ___ tavolo.',['al','sul','nel','dal'],1],['Vivo ___ Italia.',['a','di','da','in'],3],['Parto ___ Firenze.',['a','di','per','in'],2],['La borsa ___ Maria.',['a','di','da','in'],1]] },
+      { id:'aggettivi', title:'Gli aggettivi', subtitle:'Aggettivi qualificativi e possessivi', level:'A1', difficulty:2, topics:['Accordo con il nome','Mio, tuo, suo...'], explanation:["Gli aggettivi qualificativi descrivono le qualità di un nome.","Devono concordare in genere e numero.","Aggettivi in -o/-a: alto/alta, basso/bassa.","Aggettivi in -e: grande, intelligente.","Gli aggettivi possessivi: mio/mia, tuo/tua, suo/sua, nostro/nostra, vostro/vostra, loro.","In italiano gli aggettivi possessivi vogliono l'articolo."], examples:[['Il ragazzo è alto.','The boy is tall.'],['La casa è grande.','The house is big.'],['I fiori sono belli.','The flowers are beautiful.'],['Il mio libro è nuovo.','My book is new.'],['La tua amica è simpatica.','Your friend is nice.'],['Le nostre vacanze sono lunghe.','Our holidays are long.']], exercises:[['La ragazza è ___ (bello).',['bello','bella','belli','belle'],1],['I ragazzi sono ___ (alto).',['alto','alta','alti','alte'],2],['La casa è ___ (grande).',['grando','granda','grande','grandi'],2],['___ mio libro è qui.',['Il','La','Lo','Le'],0],['Le ragazze sono ___ (simpatico).',['simpatico','simpatica','simpatici','simpatiche'],3],['___ tua amica è italiana.',['Il','La','Lo','Le'],1]] },
+      { id:'comunicazione', title:'Comunicazione quotidiana', subtitle:'Frasi utili per la vita di tutti i giorni', level:'A1', difficulty:1, topics:['Saluti e presentazioni','Al bar e al ristorante'], explanation:["Salutare: Ciao!, Buongiorno!, Buonasera!, Arrivederci!","Presentarsi: Mi chiamo..., Sono..., Piacere!","Chiedere informazioni: Scusi, dov'è...? Quanto costa? Che ore sono?","Al bar: Vorrei un caffè, per favore.","Al ristorante: Il menù, per favore. Il conto, per favore.","Ringraziare: Grazie! Prego!"], examples:[['Ciao, come stai?','Hi, how are you?'],['Mi chiamo Marco. Piacere!','My name is Marco. Nice to meet you!'],['Scusi, dov\'è la stazione?','Excuse me, where is the station?'],['Vorrei un caffè, per favore.','I would like a coffee, please.'],['Quanto costa questo?','How much does this cost?'],['Grazie mille! — Prego!','Thank you very much! — You\'re welcome!']], exercises:[['Come si dice "Hello" in modo informale?',['Buongiorno','Ciao','Arrivederci','Scusi'],1],['"Mi chiamo Marco" significa:',['I am from Marco','My name is Marco','I like Marco','I know Marco'],1],['Al bar dici: "___ un cappuccino."',['Sono','Ho','Vorrei','Faccio'],2],['"Quanto costa?" significa:',['How far?','How much?','How many?','How old?'],1],['Per ringraziare dici:',['Scusi','Prego','Grazie','Ciao'],2],['"Arrivederci" si usa per:',['Salutare all\'arrivo','Salutare alla partenza','Chiedere scusa','Ringraziare'],1]] },
+      { id:'passato-prossimo', title:'Il passato prossimo', subtitle:'Parlare di azioni passate', level:'A2', difficulty:3, topics:['Ausiliare essere/avere','Participio passato'], explanation:["Il passato prossimo si usa per azioni concluse nel passato.","Si forma con: ausiliare (essere o avere) al presente + participio passato.","Participio passato: -ARE → -ato, -ERE → -uto, -IRE → -ito.","Con AVERE: Ho mangiato.","Con ESSERE: Sono andato/a.","Verbi di movimento e cambiamento usano ESSERE."], examples:[['Ho mangiato una pizza.','I ate a pizza.'],['Sono andato a Roma.','I went to Rome.'],['Maria ha studiato molto.','Maria studied a lot.'],['Siamo arrivati ieri.','We arrived yesterday.'],['Hai visto il film?','Did you see the movie?'],['Sono nata nel 1995.','I was born in 1995.']], exercises:[['Ieri io (mangiare) ___ la pizza.',['ho mangiato','sono mangiato','mangio','mangiavo'],0],['Maria (andare) ___ a Roma.',['ha andato','è andata','è andato','ha andata'],1],['Noi (arrivare) ___ alle 8.',['abbiamo arrivato','siamo arrivato','siamo arrivati','abbiamo arrivati'],2],['Tu (vedere) ___ il film?',['hai visto','sei visto','hai veduto','sei veduto'],0],['Loro (partire) ___ stamattina.',['hanno partito','sono partiti','sono partito','hanno partiti'],1],['Io (scrivere) ___ una lettera.',['ho scritto','sono scritto','ho scrivuto','sono scrivuto'],0]] },
+      { id:'imperfetto', title:'L\'imperfetto', subtitle:'Descrivere abitudini e situazioni passate', level:'A2', difficulty:3, topics:['Forme regolari e irregolari','Uso con il passato prossimo'], explanation:["L'imperfetto si usa per descrivere azioni abituali o situazioni nel passato.","Forme: parlavo, scrivevo, dormivo.","Verbi irregolari: essere, fare, dire, bere.","L'imperfetto descrive lo sfondo.","Il passato prossimo racconta l'azione principale."], examples:[['Da bambino giocavo sempre.','As a child, I always played.'],['Mentre dormivo, ha suonato il telefono.','While I was sleeping, the phone rang.'],['Quando ero piccolo, vivevo a Napoli.','When I was little, I lived in Naples.'],['Ogni estate andavamo al mare.','Every summer we went to the sea.'],['Faceva freddo ieri.','It was cold yesterday.'],['Studiavo quando sei arrivato.','I was studying when you arrived.']], exercises:[['Da bambino io (giocare) ___ sempre.',['giocavo','ho giocato','gioco','giocai'],0],['Quando (essere) ___ piccola, vivevo a Roma.',['sono','ero','fui','sarò'],1],['Ogni estate noi (andare) ___ al mare.',['andiamo','siamo andati','andavamo','andremo'],2],['Ieri (fare) ___ molto freddo.',['fa','faceva','ha fatto','farà'],1],['Mentre io (studiare) ___, tu hai telefonato.',['studio','studiavo','ho studiato','studiai'],1],['I bambini (dormire) ___ sempre alle 9.',['dormono','dormivano','hanno dormito','dormiranno'],1]] },
+      { id:'pronomi', title:'I pronomi', subtitle:'Pronomi diretti e indiretti', level:'A2', difficulty:3, topics:['Lo, la, li, le','Mi, ti, gli, le, ci, vi'], explanation:["I pronomi diretti sostituiscono il complemento oggetto: lo, la, li, le.","I pronomi indiretti sostituiscono il complemento di termine: mi, ti, gli/le, ci, vi, gli.","Con il passato prossimo, i pronomi diretti richiedono l'accordo del participio.","Di solito stanno prima del verbo coniugato."], examples:[['Mangi la pizza? — Sì, la mangio.','Do you eat pizza? — Yes, I eat it.'],['Vedi Marco? — Sì, lo vedo.','Do you see Marco? — Yes, I see him.'],['Telefoni a Maria? — Sì, le telefono.','Do you call Maria? — Yes, I call her.'],['Mi dai il libro?','Can you give me the book?'],['Ti piace l\'Italia?','Do you like Italy?'],['L\'ho vista ieri.','I saw her yesterday.']], exercises:[['Mangi la pasta? — Sì, ___ mangio.',['lo','la','li','le'],1],['Vedi i ragazzi? — Sì, ___ vedo.',['lo','la','li','le'],2],['Telefoni a Marco? — Sì, ___ telefono.',['lo','la','gli','le'],2],['___ piace la musica italiana?',['Mi','Ti','Lo','La'],1],['Hai visto Maria? — Sì, ___ ho vista.',['lo','la','li','le'],1],['Scrivi a noi? — Sì, ___ scrivo.',['mi','ti','ci','vi'],2]] },
+      { id:'futuro', title:'Il futuro semplice', subtitle:'Parlare di progetti e previsioni', level:'A2', difficulty:3, topics:['Forme regolari','Verbi irregolari comuni'], explanation:["Il futuro semplice si usa per parlare di azioni future, fare previsioni e promesse.","Parlerò, scriverò, dormirò.","Verbi irregolari comuni: sarò, avrò, andrò, farò, verrò.","Si usa anche per ipotesi."], examples:[['Domani andrò a Roma.','Tomorrow I will go to Rome.'],['L\'anno prossimo studierò medicina.','Next year I will study medicine.'],['Sarà bello!','It will be beautiful!'],['Faremo una festa.','We will have a party.'],['Verrai alla festa?','Will you come to the party?'],['Avrò 30 anni a dicembre.','I will be 30 in December.']], exercises:[['Domani io (andare) ___ a scuola.',['vado','andrò','andavo','sono andato'],1],['L\'anno prossimo noi (viaggiare) ___.',['viaggiamo','viaggiavamo','viaggeremo','abbiamo viaggiato'],2],['Tu (essere) ___ felice.',['sei','eri','sarai','sei stato'],2],['Maria (avere) ___ 25 anni.',['ha','aveva','avrà','ha avuto'],2],['Loro (venire) ___ alla festa.',['vengono','venivano','verranno','sono venuti'],2],['Noi (fare) ___ una passeggiata.',['facciamo','facevamo','faremo','abbiamo fatto'],2]] },
+      { id:'condizionale', title:'Il condizionale', subtitle:'Esprimere desideri e fare richieste', level:'A2', difficulty:4, topics:['Vorrei, potrei, dovrei','Forme di cortesia'], explanation:["Il condizionale si usa per esprimere desideri, richieste cortesi e consigli.","Parlerei, scriverei, dormirei.","Verbi irregolari: sarei, avrei, vorrei, potrei, dovrei.","Usi: Vorrei un caffè. Potresti aiutarmi?"], examples:[['Vorrei un caffè, per favore.','I would like a coffee, please.'],['Potresti aiutarmi?','Could you help me?'],['Dovrei studiare di più.','I should study more.'],['Sarebbe bello andare in vacanza.','It would be nice to go on vacation.'],['Mangerei volentieri una pizza.','I would gladly eat a pizza.'],['Che cosa faresti?','What would you do?']], exercises:[['Io (volere) ___ un gelato.',['voglio','volevo','vorrei','vorrò'],2],['Tu (potere) ___ aiutarmi?',['puoi','potevi','potresti','potrai'],2],['Noi (dovere) ___ partire presto.',['dobbiamo','dovevamo','dovremmo','dovremo'],2],['(Essere) ___ bello viaggiare.',['È','Era','Sarebbe','Sarà'],2],['Loro (mangiare) ___ volentieri.',['mangiano','mangiavano','mangerebbero','mangeranno'],2],['Che cosa (fare) ___ tu?',['fai','facevi','faresti','farai'],2]] },
+      { id:'comparativi', title:'Comparativi e superlativi', subtitle:'Fare confronti e esprimere il grado', level:'A2', difficulty:3, topics:['Più... di, meno... di','Il più, il meno, -issimo'], explanation:["Il comparativo di maggioranza: più + aggettivo + di.","Il comparativo di minoranza: meno + aggettivo + di.","Il comparativo di uguaglianza: come / quanto.","Il superlativo relativo: il/la più + aggettivo.","Il superlativo assoluto: aggettivo + -issimo/a.","Forme irregolari: migliore, peggiore, ottimo, pessimo."], examples:[['Marco è più alto di Luca.','Marco is taller than Luca.'],['Roma è meno grande di Londra.','Rome is less big than London.'],['Maria è bella come Anna.','Maria is as beautiful as Anna.'],['È il ristorante più buono della città.','It\'s the best restaurant in the city.'],['Questa pizza è buonissima!','This pizza is very good!'],['Questo è il migliore gelato.','This is the best ice cream.']], exercises:[['Marco è ___ alto di Luca.',['più','meno','molto','tanto'],0],['Roma è meno grande ___ Londra.',['che','di','da','come'],1],['Maria è bella ___ Anna.',['di','che','come','più'],2],['Questa pizza è buon___!',['-issima','-issimo','-mente','-oso'],0],['Qual è il ___ di buono?',['più buono','migliore','buonissimo','ottimo'],1],['È il film ___ bello dell\'anno.',['molto','tanto','più','troppo'],2]] }
+    ];
+
+    const listeningActivities = [
+      { id:'a1-presentazione', title:'Presentarsi', level:'A1', transcript:'Ciao! Mi chiamo Anna. Ho 28 anni e sono di Firenze. Sono un\'insegnante di italiano. Abito a Milano con il mio gatto. Mi piace leggere e cucinare. Il sabato vado al mercato e la domenica cucino per i miei amici. Il mio piatto preferito è la pasta al pomodoro.', questions:[['Come si chiama la ragazza?',['Maria','Anna','Laura','Sara'],1],['Quanti anni ha?',['25','26','28','30'],2],['Di dov\'è?',['Roma','Milano','Napoli','Firenze'],3],['Che lavoro fa?',['Dottoressa','Insegnante','Cuoca','Studentessa'],1],['Dove abita adesso?',['Firenze','Roma','Milano','Napoli'],2],['Qual è il suo piatto preferito?',['Pizza','Lasagna','Pasta al pomodoro','Risotto'],2]] },
+      { id:'a2-vacanze', title:'Le vacanze estive', level:'A2', transcript:'L\'estate scorsa sono andato in Sicilia con la mia famiglia. Siamo partiti il 15 luglio e siamo rimasti due settimane. Abbiamo affittato una casa vicino al mare, a Taormina. Ogni giorno andavamo in spiaggia e nuotavamo nel mare. La sera mangiavamo nei ristoranti tipici. Ho assaggiato la granita siciliana, che era buonissima! Abbiamo anche visitato l\'Etna e i templi di Agrigento. È stata una vacanza meravigliosa e vorrei tornarci l\'anno prossimo.', questions:[['Dove è andato in vacanza?',['Sardegna','Sicilia','Puglia','Calabria'],1],['Quando è partito?',['1 luglio','10 luglio','15 luglio','20 luglio'],2],['Quanto tempo è rimasto?',['Una settimana','Due settimane','Tre settimane','Un mese'],1],['Dove hanno affittato la casa?',['Palermo','Catania','Taormina','Siracusa'],2],['Che cosa ha assaggiato?',['Il cannolo','La granita','La cassata','L\'arancino'],1],['Che cosa hanno visitato?',['Il Vesuvio','Il Colosseo','L\'Etna e Agrigento','Pompei'],2]] }
+    ];
+
+    const readingActivities = [
+      { id:'a1-famiglia', title:'La mia famiglia', level:'A1', text:'Mi chiamo Luca e ho 30 anni. Vivo a Bologna con la mia famiglia. Mio padre si chiama Roberto e ha 60 anni. È un dottore. Mia madre si chiama Giulia e ha 55 anni. Lei è un\'insegnante di matematica. Ho una sorella, si chiama Chiara. Chiara ha 25 anni e studia all\'università. Studia lingue straniere. Abbiamo anche un cane, si chiama Biscotto. Biscotto è molto simpatico e gioca sempre con Chiara. La domenica pranziamo tutti insieme a casa. Mia madre cucina molto bene, specialmente le lasagne.', questions:[['Quanti anni ha Luca?',['25','28','30','35'],2],['Dove vive Luca?',['Roma','Milano','Bologna','Firenze'],2],['Che lavoro fa il padre?',['Insegnante','Dottore','Avvocato','Cuoco'],1],['Che cosa studia Chiara?',['Medicina','Matematica','Lingue straniere','Arte'],2],['Come si chiama il cane?',['Briciola','Biscotto','Bello','Bruno'],1],['Che cosa cucina bene la madre?',['La pizza','La pasta','Le lasagne','Il risotto'],2]] },
+      { id:'a1-giornata', title:'La mia giornata', level:'A1', text:'Mi chiamo Sara. Ogni giorno mi sveglio alle 7. Faccio colazione con un caffè e un cornetto. Alle 8 vado al lavoro in autobus. Lavoro in un ufficio nel centro di Roma. A mezzogiorno mangio un panino al bar vicino all\'ufficio. Il pomeriggio lavoro fino alle 5. Dopo il lavoro vado in palestra. La sera cucino la cena e guardo la televisione. Di solito vado a dormire alle 11. Il fine settimana esco con le amiche. Andiamo al cinema o a fare shopping.', questions:[['A che ora si sveglia Sara?',['Alle 6','Alle 7','Alle 8','Alle 9'],1],['Come va al lavoro?',['In macchina','A piedi','In autobus','In treno'],2],['Dove lavora?',['In un negozio','In un ufficio','In un ristorante','In una scuola'],1],['Che cosa mangia a mezzogiorno?',['La pasta','Un panino','L\'insalata','La pizza'],1],['Dove va dopo il lavoro?',['Al bar','A casa','In palestra','Al cinema'],2],['Che cosa fa il fine settimana?',['Lavora','Studia','Dorme','Esce con le amiche'],3]] },
+      { id:'a2-viaggio', title:'Un viaggio a Venezia', level:'A2', text:'Il mese scorso io e il mio ragazzo siamo andati a Venezia per un fine settimana. Siamo partiti venerdì mattina da Roma con il treno ad alta velocità. Il viaggio è durato circa 3 ore e mezza. Siamo arrivati alla stazione di Santa Lucia e abbiamo subito visto il Canal Grande. Era bellissimo! Abbiamo alloggiato in un piccolo hotel vicino a Piazza San Marco. Il sabato abbiamo visitato la Basilica di San Marco e il Palazzo Ducale. Abbiamo anche fatto un giro in gondola, che è stato molto romantico ma anche un po\' caro. La sera abbiamo cenato in una trattoria tipica e abbiamo mangiato il risotto al nero di seppia, che era squisito. La domenica mattina abbiamo visitato l\'isola di Murano, famosa per il vetro. Abbiamo comprato dei bellissimi bicchieri colorati come souvenir. È stato un fine settimana indimenticabile!', questions:[['Con chi è andata a Venezia?',['Con un\'amica','Con il ragazzo','Con la famiglia','Da sola'],1],['Come sono andati a Venezia?',['In macchina','In aereo','In treno','In autobus'],2],['Quanto è durato il viaggio?',['2 ore','3 ore e mezza','4 ore','5 ore'],1],['Che cosa hanno fatto il sabato?',['Sono andati a Murano','Hanno visitato San Marco','Sono rimasti in hotel','Hanno fatto shopping'],1],['Che cosa hanno mangiato a cena?',['Pizza','Pasta','Risotto al nero di seppia','Pesce fritto'],2],['Per che cosa è famosa Murano?',['Il cibo','Il vetro','La moda','La musica'],1]] },
+      { id:'a2-lavoro', title:'Il nuovo lavoro', level:'A2', text:'Mi chiamo Federica e tre mesi fa ho cambiato lavoro. Prima lavoravo come cameriera in un ristorante. L\'orario era difficile: lavoravo la sera e il fine settimana. Non avevo tempo per vedere i miei amici e la mia famiglia. Poi ho visto un annuncio per un posto di receptionist in un hotel nel centro di Firenze. Ho mandato il mio curriculum e dopo una settimana mi hanno chiamato per un colloquio. Il colloquio è andato bene e mi hanno assunto! Adesso lavoro dal lunedì al venerdì, dalle 8 alle 16. Lo stipendio è simile, ma l\'orario è molto migliore. Mi piace il mio nuovo lavoro perché incontro persone da tutto il mondo e posso praticare l\'inglese e il francese. I miei colleghi sono molto simpatici e il direttore dell\'hotel è gentile.', questions:[['Che lavoro faceva prima Federica?',['Receptionist','Cameriera','Cuoca','Commessa'],1],['Perché non le piaceva il vecchio lavoro?',['Lo stipendio basso','L\'orario difficile','I colleghi antipatici','Il posto lontano'],1],['Dove lavora adesso?',['In un ristorante','In un negozio','In un hotel','In un ufficio'],2],['Quando lavora?',['Il fine settimana','La sera','Dal lunedì al venerdì','Ogni giorno'],2],['Che lingue pratica al lavoro?',['Spagnolo e tedesco','Inglese e francese','Solo italiano','Cinese e giapponese'],1],['Come sono i colleghi?',['Antipatici','Silenziosi','Simpatici','Noiosi'],2]] }
+    ];
+
+    const writingTasks = [
+      { id:'a1-presentazione', title:'Presentati!', level:'A1', minWords:30, instruction:'Scrivi un breve testo per presentarti. Parla di: come ti chiami, quanti anni hai, di dove sei, che lavoro fai o che cosa studi, che cosa ti piace fare nel tempo libero.', tips:['Inizia con: Mi chiamo...','Usa il verbo essere per la nazionalità.','Usa il verbo avere per l\'età.','Parla dei tuoi hobby: Mi piace + infinito.','Scrivi frasi semplici e brevi.'], vocabulary:[['mi chiamo','my name is'],['ho ... anni','I am ... years old'],['abito a','I live in'],['mi piace','I like'],['nel tempo libero','in my free time'],['studio','I study'],['lavoro come','I work as']] },
+      { id:'a1-famiglia', title:'La tua famiglia', level:'A1', minWords:40, instruction:'Descrivi la tua famiglia. Parla di: quante persone ci sono, come si chiamano, quanti anni hanno, che lavoro fanno, dove vivono.', tips:['Usa: La mia famiglia è composta da... persone.','Presenta ogni membro: Mio padre si chiama...','Usa gli aggettivi possessivi.','Descrivi le persone con aggettivi semplici.','Parla degli animali domestici se ne hai.'], vocabulary:[['la famiglia','the family'],['mio padre / mia madre','my father / my mother'],['mio fratello / mia sorella','my brother / my sister'],['i nonni','the grandparents'],['è composta da','is made up of'],['vivono a','they live in']] },
+      { id:'a2-vacanza', title:'Racconta una vacanza', level:'A2', minWords:60, instruction:'Racconta una vacanza che hai fatto. Scrivi: dove sei andato/a, quando, con chi, come hai viaggiato, che cosa hai fatto, che cosa hai mangiato, com\'è stata la vacanza.', tips:['Usa il passato prossimo.','Usa l\'imperfetto per le descrizioni.','Organizza il testo in ordine cronologico.','Usa connettori: prima, poi, dopo, infine.','Esprimi la tua opinione personale.'], vocabulary:[['sono andato/a','I went'],['ho visitato','I visited'],['abbiamo mangiato','we ate'],['era bellissimo/a','it was beautiful'],['mi è piaciuto','I liked it'],['prima... poi... infine','first... then... finally'],['il viaggio','the trip']] },
+      { id:'a2-lettera', title:'Una lettera a un amico', level:'A2', minWords:70, instruction:'Scrivi una lettera informale a un amico italiano. Racconta: come stai, che cosa fai nella tua vita quotidiana, i tuoi progetti per il futuro, invitalo a venire a trovarti.', tips:['Inizia con: Caro/Cara + nome.','Chiedi come sta: Come stai?','Usa il presente per la routine.','Usa il futuro per i progetti.','Concludi con: Un abbraccio, A presto!'], vocabulary:[['caro/cara','dear'],['come stai?','how are you?'],['ti scrivo per','I am writing to you to'],['mi manchi','I miss you'],['spero di','I hope to'],['un abbraccio','a hug'],['a presto','see you soon']] }
+    ];
+
+    const tests = [
+      { id:'a1-test1', title:'Test A1 - Grammatica e vocabolario', level:'A1', timeMinutes:10, questions:[['___ ragazzo è italiano.',['Il','La','Lo','Le'],0,'Articoli'],['Maria ___ 25 anni.',['è','ha','sono','ho'],1,'Essere/Avere'],['Noi ___ studenti.',['sono','siamo','siete','è'],1,'Essere/Avere'],['Io (parlare) ___ italiano.',['parlo','parli','parla','parlano'],0,'Presente'],['Vado ___ scuola.',['a','di','da','in'],0,'Preposizioni'],['La casa è ___ (grande).',['grando','granda','grande','grandi'],2,'Aggettivi'],['Come si dice Good morning?',['Buonasera','Buonanotte','Buongiorno','Ciao'],2,'Comunicazione'],['___ studenti sono bravi.',['I','Gli','Le','Lo'],1,'Articoli'],['Tu (scrivere) ___ bene.',['scrivo','scrivi','scrive','scrivono'],1,'Presente'],['Vorrei ___ caffè, per favore.',['il','la','un','una'],2,'Comunicazione']] },
+      { id:'a1-test2', title:'Test A1 - Vita quotidiana', level:'A1', timeMinutes:8, questions:[['Che ore ___?',['è','sono','ha','hanno'],1,'Comunicazione'],['Io ___ a Roma.',['vivo','vivi','vive','vivono'],0,'Presente'],['___ mia amica si chiama Laura.',['Il','La','Lo','Le'],1,'Possessivi'],['Quanto ___ questo?',['è','costa','ha','fa'],1,'Comunicazione'],['Io ___ colazione alle 8.',['faccio','fai','fa','fanno'],0,'Presente'],['Il libro è ___ tavolo.',['al','sul','nel','dal'],1,'Preposizioni'],['Le ragazze sono ___ (simpatico).',['simpatico','simpatica','simpatici','simpatiche'],3,'Aggettivi'],['Vado al cinema ___ i miei amici.',['a','di','con','per'],2,'Preposizioni'],['Mi ___ la pizza.',['piace','piaci','piacere','piaccio'],0,'Comunicazione'],['Loro ___ una casa grande.',['sono','hanno','è','ha'],1,'Essere/Avere']] },
+      { id:'a2-test1', title:'Test A2 - Passato e futuro', level:'A2', timeMinutes:12, questions:[['Ieri io (mangiare) ___ la pizza.',['ho mangiato','sono mangiato','mangio','mangiavo'],0,'Passato prossimo'],['Maria (andare) ___ a Roma.',['ha andato','è andata','è andato','ha andata'],1,'Passato prossimo'],['Da bambino io (giocare) ___ sempre.',['giocavo','ho giocato','gioco','giocai'],0,'Imperfetto'],['Domani io (andare) ___ a scuola.',['vado','andrò','andavo','sono andato'],1,'Futuro'],['Io (volere) ___ un gelato.',['voglio','volevo','vorrei','vorrò'],2,'Condizionale'],['Mangi la pasta? Sì, ___ mangio.',['lo','la','li','le'],1,'Pronomi'],['Marco è più alto ___ Luca.',['che','di','da','come'],1,'Comparativi'],['Noi (arrivare) ___ alle 8 ieri.',['abbiamo arrivato','siamo arrivato','siamo arrivati','abbiamo arrivati'],2,'Passato prossimo'],['Quando (essere) ___ piccola, vivevo a Roma.',['sono','ero','fui','sarò'],1,'Imperfetto'],['Tu (potere) ___ aiutarmi?',['puoi','potevi','potresti','potrai'],2,'Condizionale']] },
+      { id:'a2-test2', title:'Test A2 - Comprensione e grammatica', level:'A2', timeMinutes:15, questions:[['Hai visto Maria? Sì, ___ ho vista.',['lo','la','li','le'],1,'Pronomi'],['L\'anno prossimo noi (viaggiare) ___.',['viaggiamo','viaggiavamo','viaggeremo','abbiamo viaggiato'],2,'Futuro'],['Questa pizza è buon___!',['issima','issimo','mente','oso'],0,'Superlativi'],['Mentre io (studiare) ___, tu hai telefonato.',['studio','studiavo','ho studiato','studiai'],1,'Imperfetto'],['Loro (partire) ___ stamattina.',['hanno partito','sono partiti','sono partito','hanno partiti'],1,'Passato prossimo'],['(Essere) ___ bello viaggiare.',['È','Era','Sarebbe','Sarà'],2,'Condizionale'],['Scrivi a noi? Sì, ___ scrivo.',['mi','ti','ci','vi'],2,'Pronomi'],['Noi (dovere) ___ partire presto.',['dobbiamo','dovevamo','dovremmo','dovremo'],2,'Condizionale'],['È il film ___ bello dell\'anno.',['molto','tanto','più','troppo'],2,'Superlativi'],['Io (scrivere) ___ una lettera ieri.',['ho scritto','sono scritto','ho scrivuto','sono scrivuto'],0,'Passato prossimo']] }
+    ];
+
+    function el(id){ return document.getElementById(id); }
+
+    function saveProfile(name, level){
+      appState.studentName = name;
+      appState.level = level;
+      localStorage.setItem('studentName', name);
+      localStorage.setItem('level', level);
+    }
+
+    function renderNav(){
+      const desktop = navItems.map(item => `<button class="${appState.view===item.key?'active':''}" onclick="showView('${item.key}')">${item.label}</button>`).join('');
+      const mobile = navItems.map(item => `<button class="${appState.view===item.key?'active':''}" onclick="showView('${item.key}');toggleMenu(false)">${item.label}</button>`).join('');
+      el('desktopNav').innerHTML = desktop;
+      el('mobileMenu').innerHTML = mobile;
+    }
+
+    function toggleMenu(force){
+      const m = el('mobileMenu');
+      const isOpen = force !== undefined ? force : !m.classList.contains('open');
+      m.classList.toggle('open', isOpen);
+    }
+
+    function sectionCards(){
+      return `
+      <section class="section">
+        <div class="wrap">
+          <h2 class="section-title">Le sezioni del corso</h2>
+          <p class="section-text">Esplora tutte le aree di apprendimento: grammatica, comprensione orale, lettura, produzione scritta e verifiche.</p>
+          <div class="grid grid-3 space-top">
+            ${card('📘','icon-blue','Grammatica','Lezioni di grammatica con esercizi interattivi.','showView(\'grammar\')')}
+            ${card('🎧','icon-violet','Ascolto','Attività di ascolto con domande di comprensione.','showView(\'listening\')')}
+            ${card('📖','icon-green','Lettura','Testi di lettura con domande e correzione.','showView(\'reading\')')}
+            ${card('✍️','icon-amber','Scrittura','Compiti guidati con suggerimenti e vocabolario.','showView(\'writing\')')}
+            ${card('📝','icon-rose','Verifiche','Quiz a tempo con punteggio finale.','showView(\'tests\')')}
+          </div>
+        </div>
+      </section>`;
+    }
+
+    function card(icon, cls, title, desc, click){
+      return `<div class="card card-pad card-click" onclick="${click}"><div class="icon-box ${cls}">${icon}</div><div style="font-size:20px;font-weight:800;margin-bottom:8px">${title}</div><div class="muted" style="line-height:1.7">${desc}</div></div>`;
+    }
+
+    function renderHome(){
+      return `
+      <section class="hero">
+        <div class="wrap hero-inner">
+          <div class="badge">🎓 Livelli A1-A2 · QCER</div>
+          <h1>Imparare la lingua <span style="background:linear-gradient(90deg,#6ee7b7,#93c5fd);-webkit-background-clip:text;background-clip:text;color:transparent">italiana</span></h1>
+          <p class="sub">Un percorso completo per imparare l'italiano: grammatica, ascolto, lettura, scrittura e verifiche. Tutto in un solo file pronto per GitHub Pages.</p>
+          <div class="entry-box">
+            <label for="studentName">Come ti chiami?</label>
+            <input id="studentName" value="${escapeHtml(appState.studentName)}" placeholder="Scrivi il tuo nome..." />
+            <label>Scegli il tuo livello</label>
+            <div class="level-grid">
+              <button class="pill-btn ${appState.level==='A1'?'active a1':''}" onclick="setLevel('A1')">🔵 A1 - Base</button>
+              <button class="pill-btn ${appState.level==='A2'?'active a2':''}" onclick="setLevel('A2')">🟢 A2 - Elementare</button>
+            </div>
+            <button class="primary-btn" onclick="saveAndStart()">Inizia il corso</button>
+          </div>
+        </div>
+      </section>
+      ${sectionCards()}
+      <section class="section" style="padding-top:0">
+        <div class="wrap">
+          <div class="card card-pad">
+            <h3 class="box-title">Quadro Comune Europeo di Riferimento</h3>
+            <div class="grid grid-2">
+              <div style="background:var(--blue-2);border-radius:18px;padding:18px">
+                <div class="tag a1">A1</div>
+                <div style="font-size:20px;font-weight:800;margin:10px 0">Livello base</div>
+                <ul class="mini-list">
+                  <li>Comprendere e usare espressioni familiari</li>
+                  <li>Presentarsi e presentare gli altri</li>
+                  <li>Fare domande e rispondere su dati personali</li>
+                  <li>Interagire in modo semplice</li>
+                </ul>
+              </div>
+              <div style="background:var(--green-2);border-radius:18px;padding:18px">
+                <div class="tag a2">A2</div>
+                <div style="font-size:20px;font-weight:800;margin:10px 0">Livello elementare</div>
+                <ul class="mini-list">
+                  <li>Comprendere frasi ed espressioni frequenti</li>
+                  <li>Comunicare in attività di routine</li>
+                  <li>Descrivere aspetti della propria vita</li>
+                  <li>Parlare dell'ambiente circostante</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>`;
+    }
+
+    function renderGrammar(){
+      if(appState.selectedGrammar) return renderGrammarLesson();
+      const lessons = grammarLessons.filter(l => l.level === appState.level);
+      return `
+      <section class="section">
+        <div class="wrap">
+          <h2 class="section-title">Grammatica</h2>
+          <p class="section-text">Lezioni di grammatica italiana organizzate per livello. Ogni lezione include spiegazioni, esempi ed esercizi interattivi.</p>
+          <div class="toolbar">
+            <div class="tabs">
+              <button class="tab ${appState.level==='A1'?'active a1':''}" onclick="setLevel('A1');showView('grammar')">🔵 Livello A1</button>
+              <button class="tab ${appState.level==='A2'?'active a2':''}" onclick="setLevel('A2');showView('grammar')">🟢 Livello A2</button>
+            </div>
+            <div class="status">Studente: <strong>${escapeHtml(appState.studentName || 'senza nome')}</strong></div>
+          </div>
+          <div class="grid grid-3 space-top">
+            ${lessons.map(l => `
+              <div class="card card-pad card-click" onclick="openGrammar('${l.id}')">
+                <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">
+                  <span class="tag ${l.level.toLowerCase()}">${l.level}</span>
+                  <span class="muted">${'★'.repeat(l.difficulty)}${'☆'.repeat(5-l.difficulty)}</span>
+                </div>
+                <div style="font-size:20px;font-weight:800;margin:14px 0 6px">${escapeHtml(l.title)}</div>
+                <div class="muted">${escapeHtml(l.subtitle)}</div>
+                <div class="topics">${l.topics.map(t=>`<span class="topic">${escapeHtml(t)}</span>`).join('')}</div>
+                <div style="margin-top:14px;color:var(--blue);font-weight:800">Inizia la lezione →</div>
+              </div>`).join('')}
+          </div>
+        </div>
+      </section>`;
+    }
+
+    function renderGrammarLesson(){
+      const lesson = grammarLessons.find(l => l.id === appState.selectedGrammar);
+      if(!lesson) return '';
+      const answers = appState.grammarAnswers;
+      const submitted = appState.grammarSubmitted;
+      const score = lesson.exercises.filter((q,i)=>answers[i]===q[2]).length;
+      return `
+      <section class="section"><div class="wrap lesson-layout">
+        <div class="back-link" onclick="closeGrammar()">← Torna alla grammatica</div>
+        <div>
+          <span class="tag ${lesson.level.toLowerCase()}">${lesson.level}</span>
+          <h2 class="section-title" style="margin-top:12px">${escapeHtml(lesson.title)}</h2>
+        </div>
+        <div class="card card-pad">
+          <h3 class="box-title">📖 Spiegazione</h3>
+          <div class="paragraphs">${lesson.explanation.map(p=>`<p>${escapeHtml(p)}</p>`).join('')}</div>
+        </div>
+        <div class="card card-pad">
+          <h3 class="box-title">💡 Esempi</h3>
+          ${lesson.examples.map(ex=>`<div class="example"><strong>${escapeHtml(ex[0])}</strong><em>${escapeHtml(ex[1])}</em></div>`).join('')}
+        </div>
+        <div class="card card-pad">
+          <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:14px">
+            <h3 class="box-title" style="margin:0">✏️ Esercizi</h3>
+            ${submitted?`<div style="font-weight:900">🏆 ${score}/${lesson.exercises.length}</div>`:''}
+          </div>
+          ${lesson.exercises.map((q,i)=>renderQuestion(q[0],q[1],q[2],answers[i],'grammar',submitted,i,'blue')).join('')}
+          <div class="space-top">
+            ${submitted
+              ? `<button class="ghost-btn" onclick="resetGrammar()">Riprova</button>${renderBanner(score, lesson.exercises.length)}`
+              : `<button class="secondary-btn" ${Object.keys(answers).length<lesson.exercises.length?'disabled':''} onclick="submitGrammar()">Controlla le risposte</button>`}
+          </div>
+        </div>
+      </div></section>`;
+    }
+
+    function renderListening(){
+      if(appState.selectedListening) return renderListeningDetail();
+      const items = listeningActivities.filter(a=>a.level===appState.level);
+      return `
+      <section class="section"><div class="wrap">
+        <h2 class="section-title">Ascolto</h2>
+        <p class="section-text">Ascolta i testi in italiano e rispondi alle domande di comprensione. Ogni attività ha 6 domande.</p>
+        <div class="tabs space-top">
+          <button class="tab ${appState.level==='A1'?'active a1':''}" onclick="setLevel('A1');showView('listening')">🔵 Livello A1</button>
+          <button class="tab ${appState.level==='A2'?'active a2':''}" onclick="setLevel('A2');showView('listening')">🟢 Livello A2</button>
+        </div>
+        <div class="grid grid-3 space-top">
+          ${items.map(a=>`
+            <div class="card card-pad card-click" onclick="openListening('${a.id}')">
+              <div class="icon-box icon-violet">🎧</div>
+              <span class="tag ${a.level.toLowerCase()}">${a.level}</span>
+              <div style="font-size:20px;font-weight:800;margin:14px 0 6px">${escapeHtml(a.title)}</div>
+              <div class="muted">${a.questions.length} domande di comprensione</div>
+            </div>`).join('')}
+        </div>
+      </div></section>`;
+    }
+
+    function renderListeningDetail(){
+      const item = listeningActivities.find(a=>a.id===appState.selectedListening);
+      if(!item) return '';
+      const answers = appState.listeningAnswers;
+      const submitted = appState.listeningSubmitted;
+      const score = item.questions.filter((q,i)=>answers[i]===q[2]).length;
+      return `
+      <section class="section"><div class="wrap">
+        <div class="back-link" onclick="closeListening()">← Torna all'ascolto</div>
+        <div><span class="tag ${item.level.toLowerCase()}">${item.level}</span><h2 class="section-title" style="margin-top:12px">${escapeHtml(item.title)}</h2></div>
+        <div class="card card-pad">
+          <h3 class="box-title">🎧 Ascolta il testo</h3>
+          <div class="player">
+            <button class="play-btn" onclick="toggleSpeech()">${appState.isPlaying?'❚❚':'▶'}</button>
+            <div style="flex:1">
+              <div style="font-weight:800;color:var(--violet);margin-bottom:8px">${appState.isPlaying?'In riproduzione...':'Premi play per ascoltare'}</div>
+              <div class="progress"><div class="bar ${appState.isPlaying?'playing':''}"></div></div>
+            </div>
+          </div>
+          <button class="ghost-btn space-top" onclick="toggleTranscript()">${appState.showTranscript?'Nascondi trascrizione ▲':'Mostra trascrizione ▼'}</button>
+          ${appState.showTranscript?`<div class="transcript">${escapeHtml(item.transcript)}</div>`:''}
+        </div>
+        <div class="card card-pad">
+          <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:14px">
+            <h3 class="box-title" style="margin:0">📝 Domande di comprensione</h3>
+            ${submitted?`<div style="font-weight:900">🏆 ${score}/${item.questions.length}</div>`:''}
+          </div>
+          ${item.questions.map((q,i)=>renderQuestion(q[0],q[1],q[2],answers[i],'listening',submitted,i,'violet')).join('')}
+          <div class="space-top">
+            ${submitted
+              ? `<button class="ghost-btn" onclick="resetListening()">Riprova</button>${renderBanner(score, item.questions.length)}`
+              : `<button class="secondary-btn" style="background:var(--violet)" ${Object.keys(answers).length<item.questions.length?'disabled':''} onclick="submitListening()">Controlla le risposte</button>`}
+          </div>
+        </div>
+      </div></section>`;
+    }
+
+    function renderReading(){
+      if(appState.selectedReading) return renderReadingDetail();
+      const items = readingActivities.filter(a=>a.level===appState.level);
+      return `
+      <section class="section"><div class="wrap">
+        <h2 class="section-title">Lettura</h2>
+        <p class="section-text">Leggi i testi in italiano e rispondi alle domande di comprensione. Ogni testo ha 6 domande.</p>
+        <div class="tabs space-top">
+          <button class="tab ${appState.level==='A1'?'active a1':''}" onclick="setLevel('A1');showView('reading')">🔵 Livello A1</button>
+          <button class="tab ${appState.level==='A2'?'active a2':''}" onclick="setLevel('A2');showView('reading')">🟢 Livello A2</button>
+        </div>
+        <div class="grid grid-3 space-top">
+          ${items.map(a=>`
+            <div class="card card-pad card-click" onclick="openReading('${a.id}')">
+              <div class="icon-box icon-green">📖</div>
+              <span class="tag ${a.level.toLowerCase()}">${a.level}</span>
+              <div style="font-size:20px;font-weight:800;margin:14px 0 6px">${escapeHtml(a.title)}</div>
+              <div class="muted">${a.questions.length} domande di comprensione</div>
+            </div>`).join('')}
+        </div>
+      </div></section>`;
+    }
+
+    function renderReadingDetail(){
+      const item = readingActivities.find(a=>a.id===appState.selectedReading);
+      if(!item) return '';
+      const answers = appState.readingAnswers;
+      const submitted = appState.readingSubmitted;
+      const score = item.questions.filter((q,i)=>answers[i]===q[2]).length;
+      return `
+      <section class="section"><div class="wrap">
+        <div class="back-link" onclick="closeReading()">← Torna alla lettura</div>
+        <div><span class="tag ${item.level.toLowerCase()}">${item.level}</span><h2 class="section-title" style="margin-top:12px">${escapeHtml(item.title)}</h2></div>
+        <div class="card card-pad">
+          <h3 class="box-title">📖 Leggi il testo</h3>
+          <div class="transcript" style="background:#ecfdf5;border-color:#bbf7d0">${escapeHtml(item.text)}</div>
+        </div>
+        <div class="card card-pad">
+          <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:14px">
+            <h3 class="box-title" style="margin:0">📝 Domande di comprensione</h3>
+            ${submitted?`<div style="font-weight:900">🏆 ${score}/${item.questions.length}</div>`:''}
+          </div>
+          ${item.questions.map((q,i)=>renderQuestion(q[0],q[1],q[2],answers[i],'reading',submitted,i,'green')).join('')}
+          <div class="space-top">
+            ${submitted
+              ? `<button class="ghost-btn" onclick="resetReading()">Riprova</button>${renderBanner(score, item.questions.length)}`
+              : `<button class="secondary-btn" style="background:var(--green)" ${Object.keys(answers).length<item.questions.length?'disabled':''} onclick="submitReading()">Controlla le risposte</button>`}
+          </div>
+        </div>
+      </div></section>`;
+    }
+
+    function renderWriting(){
+      if(appState.selectedWriting) return renderWritingDetail();
+      const items = writingTasks.filter(a=>a.level===appState.level);
+      return `
+      <section class="section"><div class="wrap">
+        <h2 class="section-title">Produzione scritta</h2>
+        <p class="section-text">Esercitati a scrivere in italiano con compiti guidati. Ogni compito include istruzioni, suggerimenti e vocabolario utile.</p>
+        <div class="tabs space-top">
+          <button class="tab ${appState.level==='A1'?'active a1':''}" onclick="setLevel('A1');showView('writing')">Livello A1</button>
+          <button class="tab ${appState.level==='A2'?'active a2':''}" onclick="setLevel('A2');showView('writing')">Livello A2</button>
+        </div>
+        <div class="grid grid-2 space-top">
+          ${items.map(a=>`
+            <div class="card card-pad card-click" onclick="openWriting('${a.id}')">
+              <div class="icon-box icon-amber">✍️</div>
+              <span class="tag ${a.level.toLowerCase()}">${a.level}</span>
+              <div style="font-size:20px;font-weight:800;margin:14px 0 6px">${escapeHtml(a.title)}</div>
+              <div class="muted">Minimo ${a.minWords} parole</div>
+            </div>`).join('')}
+        </div>
+      </div></section>`;
+    }
+
+    function renderWritingDetail(){
+      const item = writingTasks.find(a=>a.id===appState.selectedWriting);
+      if(!item) return '';
+      const wc = wordCount(appState.writingText);
+      return `
+      <section class="section"><div class="wrap">
+        <div class="back-link" onclick="closeWriting()">← Torna alla scrittura</div>
+        <div><span class="tag ${item.level.toLowerCase()}">${item.level}</span><h2 class="section-title" style="margin-top:12px">${escapeHtml(item.title)}</h2></div>
+        <div class="card card-pad"><h3 class="box-title">Istruzioni</h3><p class="section-text" style="margin:0;max-width:none">${escapeHtml(item.instruction)}</p></div>
+        <div class="info-grid space-top">
+          <div class="card card-pad">
+            <h3 class="box-title">💡 Suggerimenti</h3>
+            <ul class="mini-list">${item.tips.map(t=>`<li>${escapeHtml(t)}</li>`).join('')}</ul>
+          </div>
+          <div class="card card-pad">
+            <h3 class="box-title">Vocabolario utile</h3>
+            <div class="vocab">${item.vocabulary.map(v=>`<div class="vocab-row"><strong>${escapeHtml(v[0])}</strong><span class="muted">→</span><em class="muted">${escapeHtml(v[1])}</em></div>`).join('')}</div>
+          </div>
+        </div>
+        <div class="card card-pad space-top">
+          <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px">
+            <h3 class="box-title" style="margin:0">Scrivi qui</h3>
+            <span class="word-count ${wc>=item.minWords?'ok':'bad'}">${wc} / ${item.minWords} parole</span>
+          </div>
+          <textarea class="textarea" ${appState.writingSubmitted?'disabled':''} oninput="setWritingText(this.value)" placeholder="Scrivi il tuo testo qui...">${escapeHtml(appState.writingText)}</textarea>
+          ${!appState.writingSubmitted
+            ? `<button class="secondary-btn space-top" style="background:var(--amber);color:#fff" ${wc<item.minWords?'disabled':''} onclick="submitWriting()">Invia il testo</button>`
+            : `<div class="space-top"><div class="result-banner result-good">✅ Testo inviato! Hai scritto ${wc} parole.</div><div class="card" style="margin-top:12px"><div class="card-pad"><strong>Valutazione automatica</strong><div class="muted space-top">Lunghezza del testo: ${wc>=item.minWords?'Sufficiente':'Insufficiente'}<br>Testo completato con successo.<br>La valutazione dettagliata del contenuto sarà disponibile in una versione futura.</div></div></div><button class="ghost-btn space-top" onclick="resetWriting()">Scrivi di nuovo</button></div>`}
+        </div>
+      </div></section>`;
+    }
+
+    function renderTests(){
+      if(appState.selectedTest) return renderTestDetail();
+      const items = tests.filter(a=>a.level===appState.level);
+      return `
+      <section class="section"><div class="wrap">
+        <h2 class="section-title">Verifiche</h2>
+        <p class="section-text">Metti alla prova le tue conoscenze con quiz a tempo. Ogni test include domande di grammatica, vocabolario e comprensione.</p>
+        <div class="tabs space-top">
+          <button class="tab ${appState.level==='A1'?'active a1':''}" onclick="setLevel('A1');showView('tests')">Livello A1</button>
+          <button class="tab ${appState.level==='A2'?'active a2':''}" onclick="setLevel('A2');showView('tests')">Livello A2</button>
+        </div>
+        <div class="grid grid-2 space-top">
+          ${items.map(a=>`
+            <div class="card card-pad card-click" onclick="openTest('${a.id}')">
+              <div class="icon-box icon-rose">📝</div>
+              <span class="tag ${a.level.toLowerCase()}">${a.level}</span>
+              <div style="font-size:20px;font-weight:800;margin:14px 0 6px">${escapeHtml(a.title)}</div>
+              <div class="muted">⏱ ${a.timeMinutes} minuti · ${a.questions.length} domande</div>
+            </div>`).join('')}
+        </div>
+      </div></section>`;
+    }
+
+    function renderTestDetail(){
+      const item = tests.find(a=>a.id===appState.selectedTest);
+      if(!item) return '';
+      if(!appState.testStarted){
+        return `
+        <section class="section"><div class="wrap" style="max-width:760px">
+          <div class="card card-pad" style="text-align:center">
+            <div class="icon-box icon-rose" style="margin:0 auto 14px">📝</div>
+            <h2 class="section-title" style="font-size:32px">${escapeHtml(item.title)}</h2>
+            <div class="muted">⏱ ${item.timeMinutes} minuti · ${item.questions.length} domande</div>
+            <div class="result-banner result-mid" style="margin-top:20px;text-align:left;font-weight:700">
+              Istruzioni:<br>
+              • Hai ${item.timeMinutes} minuti per completare il test.<br>
+              • Rispondi a tutte le domande.<br>
+              • Il test si chiude automaticamente allo scadere del tempo.<br>
+              • Vedrai il risultato alla fine.
+            </div>
+            <div style="display:flex;gap:12px;margin-top:18px;justify-content:center;flex-wrap:wrap">
+              <button class="ghost-btn" onclick="closeTest()">Indietro</button>
+              <button class="danger-btn" onclick="startTest()">Inizia il test</button>
+            </div>
+          </div>
+        </div></section>`;
+      }
+      const answers = appState.testAnswers;
+      const submitted = appState.testSubmitted;
+      const score = item.questions.filter((q,i)=>answers[i]===q[2]).length;
+      const pct = Math.round(score / item.questions.length * 100);
+      return `
+      <section class="section"><div class="wrap">
+        <div class="timer-card">
+          <strong>${escapeHtml(item.title)}</strong>
+          <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+            <span class="status">${Object.keys(answers).length}/${item.questions.length}</span>
+            ${!submitted?`<div class="timer ${appState.timeLeft<60?'low':''}">⏱ ${formatTime(appState.timeLeft)}</div>`:''}
+          </div>
+        </div>
+        ${item.questions.map((q,i)=>renderQuestionWithCategory(q[0],q[1],q[2],q[3],answers[i],submitted,i)).join('')}
+        ${!submitted
+          ? `<button class="danger-btn" style="width:100%" onclick="submitTest()">Consegna il test</button>`
+          : renderTestResults(item, score, pct)}
+      </div></section>`;
+    }
+
+    function renderTestResults(item, score, pct){
+      const colors = pct>=80 ? ['result-good','🏆 Eccellente! Hai superato il test con ottimi risultati!'] : pct>=50 ? ['result-mid','👍 Buon lavoro! Continua a studiare per migliorare.'] : ['result-bad','📚 Non arrenderti! Ripassa le lezioni e riprova.'];
+      const cats = [...new Set(item.questions.map(q=>q[3]))];
+      return `
+      <div class="space-top">
+        <div class="result-banner ${colors[0]}">
+          <div style="font-size:40px">${pct}%</div>
+          <div style="font-size:22px;margin-top:6px">${score} / ${item.questions.length} risposte corrette</div>
+          <div style="margin-top:8px">${colors[1]}</div>
+        </div>
+        <div class="card card-pad space-top">
+          <h3 class="box-title">Risultati per categoria</h3>
+          ${cats.map(cat=>{
+            const q = item.questions.map((x,i)=>({...x,index:i})).filter(x=>x[3]===cat);
+            const c = q.filter(x=>appState.testAnswers[x.index]===x[2]).length;
+            const p = Math.round(c/q.length*100);
+            const color = p>=80 ? 'var(--green)' : p>=50 ? 'var(--amber)' : 'var(--red)';
+            return `<div class="cat-row"><span class="muted">${escapeHtml(cat)}</span><div class="cat-bar"><div class="cat-fill" style="width:${p}%;background:${color}"></div></div><strong>${c}/${q.length}</strong></div>`;
+          }).join('')}
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap" class="space-top">
+          <button class="ghost-btn" onclick="resetTest()">Riprova</button>
+          <button class="danger-btn" onclick="closeTest()">Altri test</button>
+        </div>
+      </div>`;
+    }
+
+    function renderQuestion(title, options, correct, selected, type, submitted, index, tone){
+      const colorClass = tone==='green' ? 'selected-green' : tone==='violet' ? 'selected-violet' : tone==='rose' ? 'selected-rose' : 'selected-blue';
+      return `<div class="question"><p>${index+1}. ${escapeHtml(title)}</p><div class="options">${options.map((opt,i)=>{
+        let cls = 'opt';
+        if(submitted){
+          if(i===correct) cls += ' correct';
+          else if(i===selected && selected!==correct) cls += ' wrong';
+        } else if(selected===i) cls += ' ' + colorClass;
+        return `<button class="${cls}" ${submitted?'disabled':''} onclick="selectAnswer('${type}',${index},${i})">${escapeHtml(opt)}</button>`;
+      }).join('')}</div></div>`;
+    }
+
+    function renderQuestionWithCategory(title, options, correct, category, selected, submitted, index){
+      return `<div class="card card-pad" style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:12px"><p style="margin:0;font-weight:800">${index+1}. ${escapeHtml(title)}</p><span class="topic">${escapeHtml(category)}</span></div><div class="options">${options.map((opt,i)=>{
+        let cls='opt';
+        if(submitted){
+          if(i===correct) cls+=' correct';
+          else if(i===selected && selected!==correct) cls+=' wrong';
+        } else if(selected===i) cls+=' selected-rose';
+        return `<button class="${cls}" ${submitted?'disabled':''} onclick="selectAnswer('test',${index},${i})">${escapeHtml(opt)}</button>`;
+      }).join('')}</div></div>`;
+    }
+
+    function renderBanner(score, total){
+      if(score===total) return `<div class="result-banner result-good">🎉 Perfetto! Tutte le risposte sono corrette!</div>`;
+      if(score>=Math.ceil(total/2)) return `<div class="result-banner result-mid">👍 Bene! Hai ${score} risposte corrette su ${total}.</div>`;
+      return `<div class="result-banner result-bad">📚 Riprova! Hai ${score} risposte corrette su ${total}.</div>`;
+    }
+
+    function wordCount(text){
+      return (text || '').trim().split(/\s+/).filter(Boolean).length;
+    }
+
+    function formatTime(seconds){
+      const m = Math.floor(seconds/60).toString().padStart(2,'0');
+      const s = Math.floor(seconds%60).toString().padStart(2,'0');
+      return `${m}:${s}`;
+    }
+
+    function escapeHtml(str){
+      return String(str ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    function setLevel(level){
+      appState.level = level;
+      localStorage.setItem('level', level);
+      render();
+    }
+
+    function saveAndStart(){
+      const name = el('studentName')?.value.trim() || '';
+      saveProfile(name, appState.level);
+      showView('grammar');
+    }
+
+    function showView(view){
+      appState.view = view;
+      stopSpeech();
+      render();
+    }
+
+    function openGrammar(id){ appState.selectedGrammar = id; appState.grammarAnswers = {}; appState.grammarSubmitted = false; render(); }
+    function closeGrammar(){ appState.selectedGrammar = null; appState.grammarAnswers = {}; appState.grammarSubmitted = false; render(); }
+    function resetGrammar(){ appState.grammarAnswers = {}; appState.grammarSubmitted = false; render(); }
+    function submitGrammar(){ appState.grammarSubmitted = true; render(); }
+
+    function openListening(id){ appState.selectedListening = id; appState.listeningAnswers = {}; appState.listeningSubmitted = false; appState.showTranscript=false; stopSpeech(); render(); }
+    function closeListening(){ appState.selectedListening = null; appState.listeningAnswers = {}; appState.listeningSubmitted = false; appState.showTranscript=false; stopSpeech(); render(); }
+    function resetListening(){ appState.listeningAnswers = {}; appState.listeningSubmitted = false; appState.showTranscript=false; stopSpeech(); render(); }
+    function submitListening(){ appState.listeningSubmitted = true; stopSpeech(); render(); }
+    function toggleTranscript(){ appState.showTranscript = !appState.showTranscript; render(); }
+
+    function openReading(id){ appState.selectedReading = id; appState.readingAnswers = {}; appState.readingSubmitted = false; render(); }
+    function closeReading(){ appState.selectedReading = null; appState.readingAnswers = {}; appState.readingSubmitted = false; render(); }
+    function resetReading(){ appState.readingAnswers = {}; appState.readingSubmitted = false; render(); }
+    function submitReading(){ appState.readingSubmitted = true; render(); }
+
+    function openWriting(id){ appState.selectedWriting = id; appState.writingText = ''; appState.writingSubmitted = false; render(); }
+    function closeWriting(){ appState.selectedWriting = null; appState.writingText = ''; appState.writingSubmitted = false; render(); }
+    function resetWriting(){ appState.writingText = ''; appState.writingSubmitted = false; render(); }
+    function setWritingText(value){ appState.writingText = value; render(); }
+    function submitWriting(){ appState.writingSubmitted = true; render(); }
+
+    function openTest(id){ appState.selectedTest = id; appState.testAnswers = {}; appState.testSubmitted = false; appState.testStarted = false; stopTimer(); render(); }
+    function closeTest(){ appState.selectedTest = null; appState.testAnswers = {}; appState.testSubmitted = false; appState.testStarted = false; stopTimer(); render(); }
+    function startTest(){
+      const test = tests.find(t=>t.id===appState.selectedTest); if(!test) return;
+      appState.testStarted = true; appState.timeLeft = test.timeMinutes * 60; appState.testSubmitted = false; appState.testAnswers = {};
+      stopTimer();
+      appState.timerId = setInterval(()=>{
+        appState.timeLeft--;
+        if(appState.timeLeft <= 0){
+          appState.timeLeft = 0;
+          submitTest();
+        }
+        render(false);
+      },1000);
+      render();
+    }
+    function stopTimer(){ if(appState.timerId){ clearInterval(appState.timerId); appState.timerId = null; } }
+    function resetTest(){ appState.testAnswers = {}; appState.testSubmitted = false; appState.testStarted = false; appState.timeLeft = 0; stopTimer(); render(); }
+    function submitTest(){ appState.testSubmitted = true; stopTimer(); render(); }
+
+    function selectAnswer(type, index, option){
+      if(type==='grammar' && !appState.grammarSubmitted) appState.grammarAnswers[index] = option;
+      if(type==='listening' && !appState.listeningSubmitted) appState.listeningAnswers[index] = option;
+      if(type==='reading' && !appState.readingSubmitted) appState.readingAnswers[index] = option;
+      if(type==='test' && !appState.testSubmitted) appState.testAnswers[index] = option;
+      render();
+    }
+
+    function toggleSpeech(){
+      const item = listeningActivities.find(a=>a.id===appState.selectedListening);
+      if(!item || !('speechSynthesis' in window)) return;
+      if(appState.isPlaying){ stopSpeech(); render(); return; }
+      stopSpeech();
+      const u = new SpeechSynthesisUtterance(item.transcript);
+      u.lang = 'it-IT';
+      u.rate = 0.9;
+      u.onend = () => { appState.isPlaying = false; render(); };
+      appState.isPlaying = true;
+      window.speechSynthesis.speak(u);
+      render();
+    }
+    function stopSpeech(){
+      if('speechSynthesis' in window) window.speechSynthesis.cancel();
+      appState.isPlaying = false;
+    }
+
+    function render(updateNav = true){
+      if(updateNav) renderNav();
+      let html = '';
+      if(appState.view==='home') html = renderHome();
+      if(appState.view==='grammar') html = renderGrammar();
+      if(appState.view==='listening') html = renderListening();
+      if(appState.view==='reading') html = renderReading();
+      if(appState.view==='writing') html = renderWriting();
+      if(appState.view==='tests') html = renderTests();
+      el('appView').innerHTML = html;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      el('menuToggle').addEventListener('click', () => toggleMenu());
+      render();
+    });
+  </script>
+</body>
+</html>
